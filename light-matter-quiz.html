@@ -1,0 +1,2814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Light Lab Quest - Unit 6.1 Quiz</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23102542'/%3E%3Ccircle cx='22' cy='22' r='10' fill='%23ffbf46'/%3E%3Cpath d='M30 30 L50 40' stroke='%23ff8f3f' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M50 40 L34 48' stroke='%239ce2d8' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --ink: #12304a;
+      --sky: #e9f7ff;
+      --glass: rgba(255, 255, 255, 0.62);
+      --panel: rgba(255, 250, 244, 0.92);
+      --navy: #102542;
+      --teal: #2b8c91;
+      --mint: #9ce2d8;
+      --gold: #ffbf46;
+      --sun: #ff8f3f;
+      --coral: #ef5d60;
+      --lime: #9ad94e;
+      --mist: #d8ebf7;
+      --shadow: 0 24px 50px rgba(15, 32, 60, 0.16);
+      --radius: 28px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Avenir Next", "Trebuchet MS", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(255, 191, 70, 0.35), transparent 25%),
+        radial-gradient(circle at 80% 10%, rgba(43, 140, 145, 0.22), transparent 20%),
+        linear-gradient(180deg, #f7fcff 0%, #eef7fb 42%, #f8f3eb 100%);
+      overflow-x: hidden;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      inset: auto;
+      pointer-events: none;
+      z-index: -1;
+      filter: blur(10px);
+      opacity: 0.55;
+    }
+
+    body::before {
+      top: 8vh;
+      left: -10vw;
+      width: 40vw;
+      height: 40vw;
+      background: radial-gradient(circle, rgba(255, 143, 63, 0.28), transparent 68%);
+      animation: drift 12s ease-in-out infinite alternate;
+    }
+
+    body::after {
+      right: -8vw;
+      bottom: 4vh;
+      width: 36vw;
+      height: 36vw;
+      background: radial-gradient(circle, rgba(156, 226, 216, 0.5), transparent 70%);
+      animation: drift 10s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes drift {
+      from {
+        transform: translateY(0) scale(1);
+      }
+      to {
+        transform: translateY(18px) scale(1.07);
+      }
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 0.9;
+      }
+      50% {
+        transform: scale(1.08);
+        opacity: 1;
+      }
+    }
+
+    .page {
+      width: min(1180px, calc(100vw - 28px));
+      margin: 22px auto 48px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 34px;
+      border-radius: 34px;
+      background:
+        linear-gradient(135deg, rgba(16, 37, 66, 0.96), rgba(43, 140, 145, 0.88)),
+        linear-gradient(135deg, #102542, #2b8c91);
+      box-shadow: var(--shadow);
+      color: #f5fbff;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.95fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      gap: 10px;
+      align-items: center;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .eyebrow strong {
+      color: #ffe09c;
+    }
+
+    h1,
+    h2,
+    h3 {
+      margin: 0;
+      font-family: "Avenir Next Condensed", "Franklin Gothic Medium", sans-serif;
+      letter-spacing: 0.01em;
+    }
+
+    .hero h1 {
+      margin-top: 16px;
+      font-size: clamp(2.4rem, 5vw, 4.3rem);
+      line-height: 0.95;
+    }
+
+    .hero p {
+      max-width: 64ch;
+      margin: 16px 0 0;
+      font-size: 1.04rem;
+      line-height: 1.65;
+      color: rgba(245, 251, 255, 0.9);
+    }
+
+    .hero-badges,
+    .concept-strip,
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .hero-badges {
+      margin-top: 20px;
+    }
+
+    .badge,
+    .mini-badge,
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-size: 0.93rem;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .hero-panel {
+      padding: 20px;
+      border-radius: 24px;
+      background: rgba(11, 27, 48, 0.36);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(12px);
+    }
+
+    .hero-panel h2 {
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+    }
+
+    .hero-panel p {
+      font-size: 0.94rem;
+      line-height: 1.55;
+      margin-top: 0;
+    }
+
+    .simulator {
+      margin-top: 12px;
+      padding: 16px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .sim-rooms {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 26px 1fr;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .room {
+      position: relative;
+      min-height: 164px;
+      border-radius: 22px;
+      padding: 18px 16px;
+      overflow: hidden;
+      color: #0b2336;
+      transition: background 240ms ease, transform 240ms ease;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+    }
+
+    .room h3 {
+      font-size: 1rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .room p {
+      position: relative;
+      z-index: 1;
+      margin: 8px 0 0;
+      font-size: 0.88rem;
+      line-height: 1.45;
+      color: rgba(11, 35, 54, 0.82);
+    }
+
+    .observer {
+      position: absolute;
+      bottom: 12px;
+      width: 36px;
+      height: 52px;
+      border-radius: 20px 20px 12px 12px;
+      background: #102542;
+    }
+
+    .observer::before {
+      content: "";
+      position: absolute;
+      top: -18px;
+      left: 8px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #102542;
+    }
+
+    .observer.left {
+      right: 18px;
+    }
+
+    .observer.right {
+      left: 18px;
+    }
+
+    .reflection-spark,
+    .transmit-spark {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      animation: pulse 1.9s ease-in-out infinite;
+    }
+
+    .reflection-spark {
+      background: var(--gold);
+      box-shadow: 0 0 0 10px rgba(255, 191, 70, 0.14);
+    }
+
+    .transmit-spark {
+      background: var(--mint);
+      box-shadow: 0 0 0 10px rgba(156, 226, 216, 0.14);
+      animation-delay: 0.5s;
+    }
+
+    .reflection-spark.left {
+      top: 40px;
+      right: 62px;
+    }
+
+    .reflection-spark.right {
+      top: 40px;
+      left: 62px;
+    }
+
+    .transmit-spark.left {
+      top: 84px;
+      left: 18px;
+    }
+
+    .transmit-spark.right {
+      top: 84px;
+      right: 18px;
+    }
+
+    .glass-strip {
+      height: 176px;
+      border-radius: 18px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.86), rgba(174, 226, 255, 0.4)),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(16, 37, 66, 0.12));
+      position: relative;
+      overflow: hidden;
+      box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, 0.42),
+        0 0 26px rgba(255, 255, 255, 0.12);
+    }
+
+    .glass-strip::before,
+    .glass-strip::after {
+      content: "";
+      position: absolute;
+      top: 16px;
+      bottom: 16px;
+      width: 2px;
+      background: rgba(255, 255, 255, 0.48);
+    }
+
+    .glass-strip::before {
+      left: 7px;
+    }
+
+    .glass-strip::after {
+      right: 7px;
+    }
+
+    .sim-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 16px;
+      align-items: end;
+    }
+
+    .slider-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: rgba(245, 251, 255, 0.78);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--gold);
+    }
+
+    .sim-diagnosis {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.11);
+      font-size: 0.94rem;
+      line-height: 1.5;
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 290px 1fr;
+      gap: 22px;
+      margin-top: 24px;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 16px;
+      align-self: start;
+      display: grid;
+      gap: 18px;
+    }
+
+    .panel {
+      padding: 20px;
+      border-radius: var(--radius);
+      background: var(--panel);
+      border: 1px solid rgba(16, 37, 66, 0.07);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+    }
+
+    .panel h2 {
+      font-size: 1.18rem;
+      margin-bottom: 12px;
+    }
+
+    .progress-meter {
+      height: 16px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(16, 37, 66, 0.08), rgba(16, 37, 66, 0.03));
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--sun), var(--gold), var(--mint));
+      transition: width 240ms ease;
+    }
+
+    .progress-copy {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 10px;
+      font-size: 0.95rem;
+    }
+
+    .map-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .map-item {
+      display: grid;
+      grid-template-columns: 30px 1fr auto;
+      gap: 12px;
+      align-items: center;
+      padding: 10px 12px;
+      border-radius: 18px;
+      background: #f3f8fb;
+      border: 1px solid rgba(16, 37, 66, 0.07);
+      font-size: 0.93rem;
+      transition: background 160ms ease, border-color 160ms ease;
+    }
+
+    .map-number {
+      display: grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--navy), var(--teal));
+      color: white;
+      font-weight: 700;
+    }
+
+    .map-item.is-done {
+      background: #effaf0;
+      border-color: rgba(154, 217, 78, 0.28);
+    }
+
+    .map-item.is-partial {
+      background: #fff8e9;
+      border-color: rgba(255, 191, 70, 0.26);
+    }
+
+    .map-status {
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: #eaf1f6;
+      color: #577189;
+    }
+
+    .map-status.done {
+      background: rgba(154, 217, 78, 0.18);
+      color: #4a6e11;
+    }
+
+    .map-status.partial {
+      background: rgba(255, 191, 70, 0.2);
+      color: #885600;
+    }
+
+    .challenge-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .challenge-item {
+      padding: 12px 14px;
+      border-radius: 18px;
+      background: #f7fbff;
+      border: 1px solid rgba(16, 37, 66, 0.07);
+      transition: background 160ms ease, border-color 160ms ease;
+    }
+
+    .challenge-item.unlocked {
+      background: #fff9eb;
+      border-color: rgba(255, 191, 70, 0.24);
+    }
+
+    .challenge-item.mastered {
+      background: #effaf0;
+      border-color: rgba(154, 217, 78, 0.24);
+    }
+
+    .challenge-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .challenge-name {
+      font-weight: 700;
+      color: #17344c;
+      font-size: 0.94rem;
+    }
+
+    .challenge-state {
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: #e8eff5;
+      color: #587289;
+    }
+
+    .challenge-state.live {
+      background: rgba(255, 191, 70, 0.2);
+      color: #885600;
+    }
+
+    .challenge-state.mastered {
+      background: rgba(154, 217, 78, 0.18);
+      color: #4a6e11;
+    }
+
+    .challenge-state.review {
+      background: rgba(239, 93, 96, 0.14);
+      color: #8b2426;
+    }
+
+    .challenge-copy {
+      margin: 0;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: #537187;
+    }
+
+    .legend {
+      margin-top: 12px;
+    }
+
+    .legend .tag {
+      background: #f7fbff;
+      border-color: rgba(16, 37, 66, 0.08);
+      color: #355064;
+      padding: 8px 12px;
+      font-size: 0.86rem;
+    }
+
+    .quiz-area {
+      display: grid;
+      gap: 20px;
+    }
+
+    .chapter-card {
+      padding: 24px;
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(252, 248, 241, 0.9));
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(16, 37, 66, 0.06);
+    }
+
+    .chapter-card h2 {
+      font-size: 1.35rem;
+      margin-bottom: 10px;
+    }
+
+    .concept-strip {
+      margin-top: 14px;
+    }
+
+    .concept-strip .mini-badge {
+      background: #f8fdff;
+      border: 1px solid rgba(43, 140, 145, 0.14);
+      color: #1e5467;
+    }
+
+    .question-card {
+      position: relative;
+      padding: 24px;
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.93), rgba(247, 252, 255, 0.93));
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(16, 37, 66, 0.07);
+      overflow: hidden;
+    }
+
+    .question-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 7px;
+      background: linear-gradient(180deg, var(--sun), var(--gold), var(--mint));
+    }
+
+    .question-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .question-title {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .question-index {
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--navy), var(--teal));
+      color: white;
+      font-weight: 700;
+    }
+
+    .question-card h3 {
+      font-size: 1.28rem;
+      margin-bottom: 4px;
+    }
+
+    .topic-chip {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: #eff8fb;
+      color: #21606c;
+      font-size: 0.84rem;
+      font-weight: 600;
+      border: 1px solid rgba(43, 140, 145, 0.12);
+    }
+
+    .topic-chip.challenge-chip {
+      background: #fff5db;
+      color: #7a5600;
+      border-color: rgba(255, 191, 70, 0.26);
+    }
+
+    .prompt {
+      font-size: 1rem;
+      line-height: 1.65;
+      margin-bottom: 18px;
+      color: #29485f;
+    }
+
+    .visual-wrap {
+      margin-bottom: 18px;
+      padding: 12px;
+      border-radius: 24px;
+      background: linear-gradient(180deg, rgba(232, 247, 255, 0.7), rgba(255, 249, 240, 0.68));
+      border: 1px solid rgba(16, 37, 66, 0.05);
+    }
+
+    .visual-caption {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: #466074;
+    }
+
+    .choice-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .choice {
+      display: grid;
+      grid-template-columns: 26px 1fr;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 14px 15px;
+      border-radius: 20px;
+      border: 1px solid rgba(16, 37, 66, 0.08);
+      background: rgba(255, 255, 255, 0.82);
+      cursor: pointer;
+      transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+    }
+
+    .choice:hover {
+      transform: translateY(-1px);
+      border-color: rgba(43, 140, 145, 0.32);
+      box-shadow: 0 14px 24px rgba(16, 37, 66, 0.06);
+    }
+
+    .choice input {
+      margin-top: 4px;
+      width: 18px;
+      height: 18px;
+      accent-color: var(--teal);
+    }
+
+    .choice strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 0.97rem;
+      color: #16334d;
+    }
+
+    .choice span {
+      font-size: 0.94rem;
+      line-height: 1.55;
+      color: #406178;
+    }
+
+    .order-bank,
+    .order-answer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 14px;
+      border-radius: 22px;
+      border: 1px dashed rgba(16, 37, 66, 0.12);
+      background: rgba(255, 255, 255, 0.72);
+    }
+
+    .order-label {
+      margin: 14px 0 8px;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #557389;
+    }
+
+    .order-chip {
+      appearance: none;
+      border: 0;
+      padding: 12px 14px;
+      border-radius: 18px;
+      background: #ecf6fb;
+      color: #17344c;
+      font: inherit;
+      cursor: pointer;
+      transition: transform 140ms ease, background 140ms ease;
+    }
+
+    .order-chip:hover {
+      transform: translateY(-1px);
+      background: #dff1fa;
+    }
+
+    .order-chip[data-selected="true"] {
+      background: linear-gradient(135deg, var(--navy), var(--teal));
+      color: white;
+    }
+
+    .order-answer {
+      min-height: 70px;
+      align-items: center;
+    }
+
+    .order-slot {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: #fffaf1;
+      border: 1px solid rgba(255, 191, 70, 0.22);
+    }
+
+    .order-slot-number {
+      display: grid;
+      place-items: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: #183247;
+      font-weight: 700;
+      font-size: 0.8rem;
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    button {
+      border: 0;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .primary-btn,
+    .secondary-btn {
+      padding: 13px 16px;
+      border-radius: 16px;
+      font-weight: 700;
+      transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+    }
+
+    .primary-btn {
+      background: linear-gradient(135deg, var(--sun), var(--gold));
+      color: #17324a;
+      box-shadow: 0 14px 20px rgba(255, 143, 63, 0.2);
+    }
+
+    .primary-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 24px rgba(255, 143, 63, 0.26);
+    }
+
+    .secondary-btn {
+      background: #edf5fa;
+      color: #24465f;
+    }
+
+    .secondary-btn:hover {
+      transform: translateY(-1px);
+      background: #e5f0f7;
+    }
+
+    .feedback {
+      display: none;
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: 24px;
+      border: 1px solid rgba(16, 37, 66, 0.08);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(245, 251, 255, 0.96));
+    }
+
+    .feedback.show {
+      display: block;
+    }
+
+    .feedback.correct {
+      box-shadow: inset 0 0 0 2px rgba(154, 217, 78, 0.24);
+    }
+
+    .feedback.partial {
+      box-shadow: inset 0 0 0 2px rgba(255, 191, 70, 0.28);
+    }
+
+    .feedback.incorrect {
+      box-shadow: inset 0 0 0 2px rgba(239, 93, 96, 0.2);
+    }
+
+    .feedback-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .feedback-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .status-correct {
+      background: rgba(154, 217, 78, 0.16);
+      color: #4a6e11;
+    }
+
+    .status-partial {
+      background: rgba(255, 191, 70, 0.18);
+      color: #885600;
+    }
+
+    .status-incorrect {
+      background: rgba(239, 93, 96, 0.14);
+      color: #8b2426;
+    }
+
+    .feedback-score {
+      font-weight: 700;
+      color: #365269;
+    }
+
+    .feedback-body {
+      display: grid;
+      gap: 12px;
+    }
+
+    .feedback-block {
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: #f8fbfd;
+      border: 1px solid rgba(16, 37, 66, 0.05);
+    }
+
+    .feedback-block h4 {
+      margin: 0 0 8px;
+      font-size: 0.94rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #49657a;
+    }
+
+    .feedback-block p,
+    .feedback-block li {
+      margin: 0;
+      font-size: 0.96rem;
+      line-height: 1.6;
+      color: #27465f;
+    }
+
+    .feedback-block ul {
+      padding-left: 18px;
+      margin: 0;
+    }
+
+    .report {
+      display: none;
+      padding: 26px;
+      border-radius: 32px;
+      background:
+        linear-gradient(135deg, rgba(16, 37, 66, 0.96), rgba(27, 90, 111, 0.94)),
+        linear-gradient(135deg, #102542, #2b8c91);
+      box-shadow: var(--shadow);
+      color: #f7fcff;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .report.show {
+      display: block;
+    }
+
+    .report::before {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      pointer-events: none;
+    }
+
+    .report-grid {
+      display: grid;
+      grid-template-columns: minmax(220px, 320px) 1fr;
+      gap: 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .score-orb {
+      display: grid;
+      place-items: center;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.24), transparent 28%),
+        radial-gradient(circle, rgba(255, 191, 70, 0.96), rgba(255, 143, 63, 0.9));
+      color: #153049;
+      box-shadow: 0 25px 40px rgba(0, 0, 0, 0.16);
+      padding: 18px;
+    }
+
+    .score-orb strong {
+      display: block;
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      line-height: 0.95;
+    }
+
+    .score-orb span {
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      text-align: center;
+    }
+
+    .report h2 {
+      font-size: 2rem;
+      margin-bottom: 12px;
+    }
+
+    .report-copy {
+      font-size: 1rem;
+      line-height: 1.65;
+      color: rgba(247, 252, 255, 0.88);
+    }
+
+    .skill-bars {
+      display: grid;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .skill-row {
+      display: grid;
+      gap: 8px;
+    }
+
+    .skill-label {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.94rem;
+    }
+
+    .skill-track {
+      height: 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+    }
+
+    .skill-fill {
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--gold), var(--mint));
+    }
+
+    .report-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .report-card {
+      padding: 16px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .report-card h3 {
+      margin-bottom: 10px;
+      font-size: 1rem;
+    }
+
+    .report-card ul {
+      margin: 0;
+      padding-left: 18px;
+      color: rgba(247, 252, 255, 0.88);
+      line-height: 1.58;
+    }
+
+    .question-review {
+      display: grid;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .review-row {
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .review-row strong {
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .review-row p {
+      margin: 0;
+      font-size: 0.92rem;
+      line-height: 1.58;
+      color: rgba(247, 252, 255, 0.86);
+    }
+
+    .footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .ghost-btn {
+      padding: 13px 16px;
+      border-radius: 16px;
+      color: white;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .muted {
+      color: #5a7a92;
+      font-size: 0.92rem;
+      line-height: 1.55;
+    }
+
+    .vis-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 18px;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .main-grid,
+      .report-grid,
+      .report-columns {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: static;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .page {
+        width: min(100vw - 16px, 100%);
+        margin-top: 8px;
+      }
+
+      .hero,
+      .panel,
+      .chapter-card,
+      .question-card,
+      .report {
+        padding: 18px;
+        border-radius: 24px;
+      }
+
+      .hero h1 {
+        font-size: 2.4rem;
+      }
+
+      .sim-rooms,
+      .sim-controls {
+        grid-template-columns: 1fr;
+      }
+
+      .glass-strip {
+        height: 34px;
+      }
+
+      .feedback,
+      .report-card,
+      .review-row {
+        border-radius: 18px;
+      }
+
+      .question-title {
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow"><strong>Unit 6.1</strong> Light &amp; Matter Mission</div>
+          <h1>Light Lab Quest</h1>
+          <p>
+            This quiz is built from the real OpenSciEd unit arc for 6.1 Light &amp; Matter.
+            It checks whether a student understands one-way mirrors, light paths, reflection,
+            transmission, half-silvering, and how the eye and brain help us see.
+          </p>
+          <div class="hero-badges">
+            <div class="badge">10 core + 4 adaptive challenge rounds</div>
+            <div class="badge">Difficulty ramps up</div>
+            <div class="badge">Immediate feedback</div>
+            <div class="badge">Visual reasoning</div>
+            <div class="badge">Concept-by-concept report</div>
+          </div>
+        </div>
+        <div class="hero-panel">
+          <h2>Light Difference Simulator</h2>
+          <p>
+            Move the room lights. Watch how a glass-like surface acts more like a mirror on the brighter side and more like a window on the darker side.
+          </p>
+          <div class="simulator">
+            <div class="sim-rooms">
+              <div class="room" id="roomA">
+                <h3>Room A</h3>
+                <p id="roomAText">Bright room. Strong reflection on this side.</p>
+                <div class="observer left"></div>
+                <div class="reflection-spark left"></div>
+                <div class="transmit-spark left"></div>
+              </div>
+              <div class="glass-strip"></div>
+              <div class="room" id="roomB">
+                <h3>Room B</h3>
+                <p id="roomBText">Darker room. This side sees through better.</p>
+                <div class="observer right"></div>
+                <div class="reflection-spark right"></div>
+                <div class="transmit-spark right"></div>
+              </div>
+            </div>
+            <div class="sim-controls">
+              <div class="slider-group">
+                <label for="leftLight">Room A Light Level</label>
+                <input id="leftLight" type="range" min="0" max="100" value="80">
+              </div>
+              <div class="slider-group">
+                <label for="rightLight">Room B Light Level</label>
+                <input id="rightLight" type="range" min="0" max="100" value="20">
+              </div>
+            </div>
+            <div class="sim-diagnosis" id="simDiagnosis">
+              Big light difference detected: Room A acts more mirror-like, and Room B sees through more easily.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="main-grid">
+      <aside class="sidebar">
+        <div class="panel">
+          <h2>Mission Progress</h2>
+          <div class="progress-meter">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <div class="progress-copy">
+            <span id="progressText">0 of 10 answered</span>
+            <strong id="scoreText">0%</strong>
+          </div>
+          <div class="map-list" id="mapList"></div>
+        </div>
+
+        <div class="panel">
+          <h2>Challenge Ladder</h2>
+          <p class="muted" id="challengeHint">
+            Stronger results unlock harder Unit 6.1 rounds.
+          </p>
+          <div class="challenge-list" id="challengeList"></div>
+        </div>
+
+        <div class="panel">
+          <h2>What This Quiz Tests</h2>
+          <p class="muted">
+            These are the science ideas the unit builds across Lessons 1 to 8.
+          </p>
+          <div class="legend">
+            <div class="tag">Light travels in straight lines</div>
+            <div class="tag">Reflection vs transmission</div>
+            <div class="tag">Half-silvered materials</div>
+            <div class="tag">Strongest signal to the brain</div>
+            <div class="tag">Apply the model to new scenes</div>
+          </div>
+        </div>
+      </aside>
+
+      <main class="quiz-area">
+        <section class="chapter-card">
+          <h2>Unit 6.1 Storyline Snapshot</h2>
+          <p class="muted">
+            Students begin with a one-way mirror mystery. They test how changing the light changes what each person sees, measure reflected and transmitted light, learn that one-way mirrors are half-silvered, and explain why the eye and brain notice the strongest light signal.
+          </p>
+          <div class="concept-strip">
+            <div class="mini-badge">Lesson 1-2: light difference matters</div>
+            <div class="mini-badge">Lesson 3-4: materials reflect and transmit different amounts</div>
+            <div class="mini-badge">Lesson 5-7: explain the music-room mystery</div>
+            <div class="mini-badge">Lesson 8: apply the model to lakes, windows, and glass</div>
+          </div>
+        </section>
+
+        <div id="quizContainer"></div>
+
+        <section class="report" id="report">
+          <div class="report-grid">
+            <div>
+              <div class="score-orb">
+                <div>
+                  <strong id="reportScore">0%</strong>
+                  <span id="reportBand">Ready to launch</span>
+                </div>
+              </div>
+            </div>
+            <div>
+              <h2>Mission Report</h2>
+              <p class="report-copy" id="reportSummary">
+                Answer the quiz to unlock your concept report.
+              </p>
+              <div class="skill-bars" id="skillBars"></div>
+              <div class="report-columns">
+                <div class="report-card">
+                  <h3>What went well</h3>
+                  <ul id="strengthList"></ul>
+                </div>
+                <div class="report-card">
+                  <h3>What to review next</h3>
+                  <ul id="reviewList"></ul>
+                </div>
+              </div>
+              <div class="question-review" id="questionReview"></div>
+              <div class="footer-actions">
+                <button class="primary-btn" id="retryBtn" type="button">Reset quiz</button>
+                <button class="ghost-btn" id="printBtn" type="button">Print or save as PDF</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const coreQuestions = [
+      {
+        id: "q1",
+        type: "single",
+        category: "Mirror conditions",
+        title: "Mirror side or window side?",
+        prompt: "Room A is brightly lit and Room B is dark. What should happen with a one-way mirror between them?",
+        visual: `
+          <svg class="vis-svg" viewBox="0 0 720 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two rooms separated by a one-way mirror">
+            <defs>
+              <linearGradient id="warmRoom" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ffd37a" />
+                <stop offset="100%" stop-color="#fff1bf" />
+              </linearGradient>
+              <linearGradient id="darkRoom" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#204b67" />
+                <stop offset="100%" stop-color="#0f273d" />
+              </linearGradient>
+            </defs>
+            <rect x="10" y="18" width="318" height="204" rx="26" fill="url(#warmRoom)" />
+            <rect x="392" y="18" width="318" height="204" rx="26" fill="url(#darkRoom)" />
+            <rect x="342" y="10" width="36" height="220" rx="16" fill="rgba(215,245,255,0.7)" stroke="rgba(255,255,255,0.9)" stroke-width="3" />
+            <circle cx="118" cy="54" r="20" fill="#ffbf46" />
+            <path d="M126 74 L215 118" stroke="#ff8f3f" stroke-width="8" stroke-linecap="round" />
+            <path d="M354 118 L268 74" stroke="#ffbf46" stroke-width="8" stroke-linecap="round" />
+            <path d="M354 130 L450 130" stroke="#9ce2d8" stroke-width="8" stroke-linecap="round" />
+            <text x="52" y="188" font-size="24" fill="#16334d" font-family="Trebuchet MS">Bright side</text>
+            <text x="474" y="188" font-size="24" fill="#dff4ff" font-family="Trebuchet MS">Dark side</text>
+          </svg>
+        `,
+        visualCaption: "Use the light difference first. Brighter side means a stronger reflected signal on that side.",
+        choices: [
+          {
+            label: "A",
+            text: "The bright side mostly sees a reflection, while the dark side sees through more easily.",
+            detail: "This matches the one-way mirror effect when the light levels are very different."
+          },
+          {
+            label: "B",
+            text: "Both sides see exactly the same clear reflection.",
+            detail: "That would be more like a regular mirror."
+          },
+          {
+            label: "C",
+            text: "Both sides see through equally well because the material is transparent.",
+            detail: "A one-way mirror is not just plain glass."
+          },
+          {
+            label: "D",
+            text: "The dark side sees only its own reflection, and the bright side sees through.",
+            detail: "That reverses the actual effect."
+          }
+        ],
+        correct: 0,
+        optionFeedback: [
+          "Yes. The lit side gets the strongest reflected light, so it acts more mirror-like there. The darker side receives a stronger transmitted view of the bright room.",
+          "Not quite. Equal reflections on both sides would fit a regular mirror, not a half-silvered one-way mirror with a big light difference.",
+          "Not quite. Some light transmits, but the unit shows that a one-way mirror also reflects light, especially on the brighter side.",
+          "This flips the pattern. The brighter side is the one that tends to see more reflection."
+        ],
+        explanation: "Start with the brightness difference. Light from the bright room reflects off the one-way mirror and becomes the strongest signal for the person on the bright side. On the dark side, transmitted light from the bright room is easier to notice.",
+        solveSteps: [
+          "Step 1: Compare the light levels on both sides.",
+          "Step 2: Remember that the one-way mirror both reflects and transmits light.",
+          "Step 3: The brighter side gets the stronger reflected signal, so it looks more like a mirror there."
+        ]
+      },
+      {
+        id: "q2",
+        type: "single",
+        category: "Light pathways",
+        title: "Follow the photon path",
+        prompt: "Which path best explains how a person sees an object in this unit?",
+        visual: `
+          <svg class="vis-svg" viewBox="0 0 720 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Light path from source to object to eye">
+            <rect x="30" y="30" width="120" height="150" rx="24" fill="#ffefb8"/>
+            <rect x="290" y="48" width="120" height="124" rx="24" fill="#cceef2"/>
+            <rect x="545" y="44" width="130" height="132" rx="30" fill="#e9f0fa"/>
+            <circle cx="90" cy="74" r="24" fill="#ffbf46"/>
+            <path d="M110 90 L288 108" stroke="#ff8f3f" stroke-width="10" stroke-linecap="round"/>
+            <path d="M412 108 L546 108" stroke="#2b8c91" stroke-width="10" stroke-linecap="round"/>
+            <circle cx="610" cy="108" r="26" fill="#102542"/>
+            <circle cx="618" cy="101" r="7" fill="#9ce2d8"/>
+            <text x="52" y="162" font-size="22" fill="#16334d" font-family="Trebuchet MS">Light source</text>
+            <text x="328" y="192" font-size="22" fill="#16334d" font-family="Trebuchet MS">Object</text>
+            <text x="584" y="192" font-size="22" fill="#16334d" font-family="Trebuchet MS">Eye</text>
+          </svg>
+        `,
+        visualCaption: "A student does not see because the eye sends out light. Light has to reach the object first, then travel to the eye.",
+        choices: [
+          {
+            label: "A",
+            text: "Eye -> object -> light source",
+            detail: "This would mean the eye sends out light."
+          },
+          {
+            label: "B",
+            text: "Light source -> object -> eye",
+            detail: "This matches the unit model."
+          },
+          {
+            label: "C",
+            text: "Object -> eye -> light source",
+            detail: "This leaves out how the object becomes visible."
+          },
+          {
+            label: "D",
+            text: "Eye -> mirror -> object",
+            detail: "The unit does not model vision that way."
+          }
+        ],
+        correct: 1,
+        optionFeedback: [
+          "The eye does not send out light in this unit model. Light must come from a source first.",
+          "Correct. A light source shines on the object, and then reflected or transmitted light reaches the eye.",
+          "This skips the crucial starting point. The object must first be lit by a light source.",
+          "This path does not match the unit model for seeing."
+        ],
+        explanation: "To see an object, light leaves a source, hits the object, and then travels in a straight path into the eye. That idea is reinforced in the one-way mirror investigation.",
+        solveSteps: [
+          "Step 1: Find the source of the light.",
+          "Step 2: Send that light to the object.",
+          "Step 3: Only after light leaves the object can it enter the eye."
+        ]
+      },
+      {
+        id: "q3",
+        type: "multi",
+        category: "Material structure",
+        title: "What can light do at a one-way mirror?",
+        prompt: "Select every idea that matches Unit 6.1 when light shines on a one-way mirror.",
+        visual: `
+          <svg class="vis-svg" viewBox="0 0 720 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Light striking a one-way mirror and splitting into reflected and transmitted rays">
+            <rect x="325" y="14" width="70" height="202" rx="20" fill="rgba(207,242,255,0.72)" stroke="#ffffff" stroke-width="4"/>
+            <path d="M60 100 L324 100" stroke="#ff8f3f" stroke-width="12" stroke-linecap="round"/>
+            <path d="M392 100 L640 100" stroke="#9ce2d8" stroke-width="12" stroke-linecap="round"/>
+            <path d="M324 112 L160 172" stroke="#ffbf46" stroke-width="12" stroke-linecap="round"/>
+            <circle cx="58" cy="100" r="24" fill="#ffbf46"/>
+            <text x="42" y="150" font-size="22" fill="#16334d" font-family="Trebuchet MS">in</text>
+            <text x="618" y="88" font-size="22" fill="#1f5f63" font-family="Trebuchet MS">through</text>
+            <text x="126" y="198" font-size="22" fill="#7e5807" font-family="Trebuchet MS">back off</text>
+          </svg>
+        `,
+        visualCaption: "A one-way mirror is not all-or-nothing. Some light reflects, and some light transmits.",
+        choices: [
+          {
+            label: "A",
+            text: "Some light reflects off the material.",
+            detail: "Reflection is part of the one-way mirror effect."
+          },
+          {
+            label: "B",
+            text: "Some light transmits through the material.",
+            detail: "Transmission is also part of the one-way mirror effect."
+          },
+          {
+            label: "C",
+            text: "All light always passes through because glass is transparent.",
+            detail: "This ignores the thin silver layer."
+          },
+          {
+            label: "D",
+            text: "All light always bounces back like a regular mirror.",
+            detail: "That describes a thick fully silvered mirror better."
+          }
+        ],
+        correct: [0, 1],
+        explanation: "The unit compares glass, regular mirrors, and one-way mirrors. A one-way mirror has a thin silver layer, so it reflects some light and transmits some light.",
+        solveSteps: [
+          "Step 1: Remember the material is half-silvered, not fully silvered.",
+          "Step 2: Half-silvered means part of the incoming light reflects.",
+          "Step 3: It also means part of the incoming light passes through."
+        ]
+      },
+      {
+        id: "q4",
+        type: "order",
+        category: "Vision and brain",
+        title: "Build the seeing sequence",
+        prompt: "Tap the steps in the best order for how light becomes something we see.",
+        visual: `
+          <svg class="vis-svg" viewBox="0 0 720 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Eye and brain sequence">
+            <rect x="30" y="90" width="128" height="80" rx="24" fill="#ffefb8"/>
+            <rect x="202" y="76" width="168" height="108" rx="28" fill="#dff3ff"/>
+            <rect x="420" y="90" width="112" height="80" rx="24" fill="#fff0f1"/>
+            <rect x="568" y="66" width="126" height="128" rx="34" fill="#d8ebf7"/>
+            <path d="M158 130 L202 130" stroke="#ff8f3f" stroke-width="10" />
+            <path d="M370 130 L420 130" stroke="#2b8c91" stroke-width="10" />
+            <path d="M532 130 L568 130" stroke="#102542" stroke-width="10" />
+            <text x="64" y="136" font-size="22" fill="#16334d" font-family="Trebuchet MS">Light</text>
+            <text x="242" y="122" font-size="22" fill="#16334d" font-family="Trebuchet MS">Eye</text>
+            <text x="234" y="150" font-size="18" fill="#49657a" font-family="Trebuchet MS">refracts and detects</text>
+            <text x="438" y="136" font-size="22" fill="#8b2426" font-family="Trebuchet MS">Signal</text>
+            <text x="596" y="136" font-size="22" fill="#16334d" font-family="Trebuchet MS">Brain</text>
+          </svg>
+        `,
+        visualCaption: "Lesson 6 adds the eye, the optic nerve, and the brain's response to the strongest signal.",
+        orderPool: [
+          "Light enters the eye.",
+          "Light changes direction as it moves through transparent materials in the eye.",
+          "Sense receptors detect the light input.",
+          "A signal travels along the optic nerve.",
+          "The brain processes the strongest signal into what we see."
+        ],
+        correct: [
+          "Light enters the eye.",
+          "Light changes direction as it moves through transparent materials in the eye.",
+          "Sense receptors detect the light input.",
+          "A signal travels along the optic nerve.",
+          "The brain processes the strongest signal into what we see."
+        ],
+        explanation: "The unit explains that light enters the eye, refracts through transparent structures, triggers receptors, and becomes a signal. The signal moves through the optic nerve, and the brain processes the strongest input.",
+        solveSteps: [
+          "Step 1: Put all light events before the signal event.",
+          "Step 2: Put the optic nerve after detection, not before it.",
+          "Step 3: Put the brain last because it interprets the signal."
+        ]
+      },
+      {
+        id: "q5",
+        type: "single",
+        category: "Material structure",
+        title: "Microscale clue",
+        prompt: "Why can a one-way mirror reflect and transmit similar amounts of light?",
+        visual: `
+          <svg class="vis-svg" viewBox="0 0 720 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Comparison of thick silver layer and thin silver layer">
+            <rect x="48" y="46" width="254" height="130" rx="22" fill="#eef8ff" />
+            <rect x="110" y="76" width="130" height="70" rx="18" fill="#d9edf8" />
+            <rect x="230" y="76" width="28" height="70" rx="10" fill="#98aebd" />
+            <rect x="418" y="46" width="254" height="130" rx="22" fill="#eef8ff" />
+            <rect x="474" y="76" width="140" height="70" rx="18" fill="#d9edf8" />
+            <rect x="532" y="76" width="9" height="70" rx="4" fill="#98aebd" />
+            <rect x="548" y="76" width="10" height="70" rx="4" fill="#98aebd" />
+            <rect x="567" y="76" width="7" height="70" rx="4" fill="#98aebd" />
+            <text x="86" y="196" font-size="22" fill="#16334d" font-family="Trebuchet MS">Regular mirror: thick silver layer</text>
+            <text x="446" y="196" font-size="22" fill="#16334d" font-family="Trebuchet MS">One-way mirror: thin silver layer</text>
+          </svg>
+        `,
+        visualCaption: "Lesson 4 focuses on structure. Regular mirrors are fully silvered; one-way mirrors are thinly silvered.",
+        choices: [
+          {
+            label: "A",
+            text: "It has a thin half-silvered layer, so some parts reflect and some allow light through.",
+            detail: "This matches the unit reading."
+          },
+          {
+            label: "B",
+            text: "It is made from extra-thick glass that traps light inside.",
+            detail: "The unit does not say this."
+          },
+          {
+            label: "C",
+            text: "It contains no metal layer at all, just very clean glass.",
+            detail: "That would not explain the reflection."
+          },
+          {
+            label: "D",
+            text: "It uses paint to absorb light before it can reach the eye.",
+            detail: "Paint protects a regular mirror's back, not the one-way mirror effect."
+          }
+        ],
+        correct: 0,
+        optionFeedback: [
+          "Correct. The unit reading explains that the thin silver layer creates both reflective and transparent parts.",
+          "The unit explanation is about the thin silver layer, not unusually thick glass.",
+          "Not quite. The reading says one-way mirrors do include a thin metal layer.",
+          "Paint is part of a regular mirror's structure, but it is not what creates the one-way mirror effect."
+        ],
+        explanation: "The key structural idea is half-silvering. A regular mirror has a thick silver layer and reflects almost all incoming light. A one-way mirror has a thin silver layer, so reflection and transmission can both happen.",
+        solveSteps: [
+          "Step 1: Compare a regular mirror and a one-way mirror.",
+          "Step 2: Ask what structural difference the unit names.",
+          "Step 3: Choose the answer about the thin silver layer."
+        ]
+      },
+      {
+        id: "q6",
+        type: "single",
+        category: "Mirror conditions",
+        title: "What if both rooms match?",
+        prompt: "What happens to the one-way mirror effect when both sides are lit about equally?",
+        visual: `
+          <svg class="vis-svg" viewBox="0 0 720 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two equally lit rooms with a central glass pane">
+            <rect x="18" y="22" width="302" height="176" rx="26" fill="#ffefb8" />
+            <rect x="400" y="22" width="302" height="176" rx="26" fill="#ffefb8" />
+            <rect x="340" y="14" width="38" height="192" rx="18" fill="rgba(223,243,255,0.78)" stroke="#ffffff" stroke-width="4" />
+            <path d="M74 84 L338 84" stroke="#ff8f3f" stroke-width="10" stroke-linecap="round" />
+            <path d="M646 132 L378 132" stroke="#ff8f3f" stroke-width="10" stroke-linecap="round" />
+            <text x="70" y="180" font-size="22" fill="#16334d" font-family="Trebuchet MS">similar light</text>
+            <text x="488" y="180" font-size="22" fill="#16334d" font-family="Trebuchet MS">similar light</text>
+          </svg>
+        `,
+        visualCaption: "The unit says the effect is strongest when there is a difference in light between the rooms.",
+        choices: [
+          {
+            label: "A",
+            text: "The effect is strongest because both sides are bright.",
+            detail: "The unit says the opposite."
+          },
+          {
+            label: "B",
+            text: "The effect is weakest because neither side has a strong brightness advantage.",
+            detail: "This matches the unit conclusion."
+          },
+          {
+            label: "C",
+            text: "The material turns into a regular mirror.",
+            detail: "Its structure does not change."
+          },
+          {
+            label: "D",
+            text: "The material stops reflecting all light.",
+            detail: "It still reflects some light."
+          }
+        ],
+        correct: 1,
+        optionFeedback: [
+          "The unit says the one-way effect is strongest when there is a difference, not when the brightness is equal.",
+          "Correct. Without a big difference in light, the reflected and transmitted views are more balanced.",
+          "The structure stays the same. Only the conditions around it change.",
+          "Reflection still happens. The issue is that it is no longer strongly favored on one side."
+        ],
+        explanation: "A one-way mirror depends on both structure and conditions. If both rooms are similarly lit, neither side gets a clearly stronger reflected signal, so the one-way effect becomes weak.",
+        solveSteps: [
+          "Step 1: Recall the condition that makes the effect strongest.",
+          "Step 2: Notice that equal light removes that condition.",
+          "Step 3: Conclude the effect becomes weak, not impossible."
+        ]
+      },
+      {
+        id: "q7",
+        type: "single",
+        category: "Vision and brain",
+        title: "Why doesn't the student see the teacher?",
+        prompt: "The unit says some light from the teacher still reaches the student's eyes. Why does the student still not really see the teacher?",
+        visual: `
+          <svg class="vis-svg" viewBox="0 0 720 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two signal bars showing strong and weak inputs to the brain">
+            <rect x="80" y="54" width="180" height="150" rx="28" fill="#fff0c7"/>
+            <rect x="310" y="88" width="180" height="116" rx="28" fill="#e6f8f7"/>
+            <rect x="548" y="48" width="108" height="158" rx="30" fill="#d8ebf7"/>
+            <rect x="118" y="104" width="38" height="70" rx="10" fill="#ff8f3f"/>
+            <rect x="172" y="80" width="38" height="94" rx="10" fill="#ffbf46"/>
+            <rect x="364" y="136" width="38" height="38" rx="10" fill="#2b8c91"/>
+            <rect x="550" y="54" width="108" height="158" rx="30" fill="none" stroke="#ffffff" stroke-width="0"/>
+            <text x="104" y="40" font-size="22" fill="#16334d" font-family="Trebuchet MS">Strong signal</text>
+            <text x="346" y="74" font-size="22" fill="#1f5f63" font-family="Trebuchet MS">Weak signal</text>
+            <text x="568" y="134" font-size="22" fill="#16334d" font-family="Trebuchet MS">Brain</text>
+          </svg>
+        `,
+        visualCaption: "Lesson 6 says the brain responds to the strongest signal when multiple light inputs are present.",
+        choices: [
+          {
+            label: "A",
+            text: "Because the student's eyes can only detect reflected light, not transmitted light.",
+            detail: "The eye can detect both kinds if the light reaches it."
+          },
+          {
+            label: "B",
+            text: "Because the one-way mirror destroys all light from the teacher.",
+            detail: "The unit says some of that light still transmits."
+          },
+          {
+            label: "C",
+            text: "Because the reflected light from the student is stronger, and the brain responds to the strongest signal.",
+            detail: "This is the unit explanation."
+          },
+          {
+            label: "D",
+            text: "Because the optic nerve sends the teacher's image to the wrong side of the brain.",
+            detail: "That is not part of the unit model."
+          }
+        ],
+        correct: 2,
+        optionFeedback: [
+          "The issue is not the type of light. The unit says the brain notices the strongest input.",
+          "Not quite. Some light from the teacher still reaches the student's eyes.",
+          "Correct. The reflected image of the student is stronger, so the brain processes that input more strongly.",
+          "That is outside the unit explanation."
+        ],
+        explanation: "The student receives more than one light input. The brain processes the strongest signal, which is the student's own bright reflection, while the teacher's weaker transmitted light is not noticed as well.",
+        solveSteps: [
+          "Step 1: Notice that more than one light input reaches the eye.",
+          "Step 2: Identify which one is stronger on the bright side.",
+          "Step 3: Use the unit rule: the brain responds to the strongest signal."
+        ]
+      },
+      {
+        id: "q8",
+        type: "single",
+        category: "Applying the model",
+        title: "Calm lake vs windy lake",
+        prompt: "On a calm day, a lake shows a clear reflection of mountains. On a windy day, the reflection looks broken. Which explanation best matches Unit 6.1?",
+        visual: `
+          <svg class="vis-svg" viewBox="0 0 720 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Calm lake and windy lake comparison">
+            <rect x="24" y="22" width="302" height="196" rx="28" fill="#dff6ff"/>
+            <rect x="394" y="22" width="302" height="196" rx="28" fill="#dff6ff"/>
+            <polygon points="70,112 132,58 198,118 246,78 288,112 288,120 70,120" fill="#8db1c7"/>
+            <polygon points="440,112 502,58 568,118 616,78 658,112 658,120 440,120" fill="#8db1c7"/>
+            <path d="M72 146 L286 146" stroke="#2b8c91" stroke-width="10" stroke-linecap="round"/>
+            <path d="M438 148 Q460 138 482 148 T526 148 T570 148 T614 148 T658 148" stroke="#2b8c91" stroke-width="10" fill="none" stroke-linecap="round"/>
+            <path d="M108 120 L108 172" stroke="#ffbf46" stroke-width="6"/>
+            <path d="M242 120 L242 172" stroke="#ffbf46" stroke-width="6"/>
+            <path d="M478 120 L488 168" stroke="#ffbf46" stroke-width="6"/>
+            <path d="M614 120 L594 164" stroke="#ffbf46" stroke-width="6"/>
+            <text x="112" y="202" font-size="22" fill="#16334d" font-family="Trebuchet MS">smooth surface</text>
+            <text x="496" y="202" font-size="22" fill="#16334d" font-family="Trebuchet MS">rough surface</text>
+          </svg>
+        `,
+        visualCaption: "Lesson 8 asks students to apply the same model to other surfaces such as lakes and gym floors.",
+        choices: [
+          {
+            label: "A",
+            text: "A smooth calm surface reflects light in a more organized way, so the image looks clearer.",
+            detail: "This fits the unit's application task."
+          },
+          {
+            label: "B",
+            text: "Wind makes the lake absorb all incoming light.",
+            detail: "That is not the unit's model."
+          },
+          {
+            label: "C",
+            text: "Mountains stop producing light on windy days.",
+            detail: "Objects are seen because light reaches them."
+          },
+          {
+            label: "D",
+            text: "The brain refuses to process reflections from water.",
+            detail: "That is not the relevant idea here."
+          }
+        ],
+        correct: 0,
+        optionFeedback: [
+          "Correct. A smoother surface gives a more stable reflection, while a rougher surface sends light in many directions.",
+          "Wind changes the surface shape, not whether all light is absorbed.",
+          "Objects like mountains do not need to produce their own light to be seen.",
+          "The unit focuses on how the surface affects the light path."
+        ],
+        explanation: "Lesson 8 generalizes the model: when the surface is smooth, reflected light can form a clearer image. When the surface is rough or wavy, reflected light spreads in different directions and the image breaks up.",
+        solveSteps: [
+          "Step 1: Compare the smoothness of the surface in both scenes.",
+          "Step 2: Ask how that changes the direction of reflected light.",
+          "Step 3: Clearer organized reflection means a clearer image."
+        ]
+      },
+      {
+        id: "q9",
+        type: "single",
+        category: "Investigation skills",
+        title: "Ask a testable question",
+        prompt: "Which question best matches the Unit 6.1 Asking Questions Tool because it names what changes and what is measured?",
+        visual: `
+          <svg class="vis-svg" viewBox="0 0 720 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Question board showing independent and dependent variables">
+            <rect x="30" y="28" width="660" height="164" rx="26" fill="#fffaf1" stroke="#ffdca2" stroke-width="4"/>
+            <rect x="82" y="72" width="224" height="78" rx="20" fill="#e8f7ff"/>
+            <rect x="414" y="72" width="224" height="78" rx="20" fill="#eefbe4"/>
+            <text x="132" y="100" font-size="22" fill="#16334d" font-family="Trebuchet MS">What do we change?</text>
+            <text x="138" y="130" font-size="20" fill="#49657a" font-family="Trebuchet MS">independent variable</text>
+            <text x="454" y="100" font-size="22" fill="#16334d" font-family="Trebuchet MS">What do we measure?</text>
+            <text x="468" y="130" font-size="20" fill="#49657a" font-family="Trebuchet MS">dependent variable</text>
+          </svg>
+        `,
+        visualCaption: "The unit tool asks students to name the variable they change and the variable they measure.",
+        choices: [
+          {
+            label: "A",
+            text: "Why are mirrors cool?",
+            detail: "Interesting, but too vague to test."
+          },
+          {
+            label: "B",
+            text: "How does the location of the light affect how much light reflects off the one-way mirror?",
+            detail: "This clearly states what changes and what is observed."
+          },
+          {
+            label: "C",
+            text: "What happens in science?",
+            detail: "Too broad to design an investigation."
+          },
+          {
+            label: "D",
+            text: "Is a one-way mirror shiny?",
+            detail: "This is a yes-or-no question, but it does not specify variables well."
+          }
+        ],
+        correct: 1,
+        optionFeedback: [
+          "This question is too broad. It does not clearly say what will be changed or measured.",
+          "Correct. The light location is the change, and the amount of reflected light is the measurement.",
+          "This is far too broad for an experiment.",
+          "It is not precise enough to design a strong investigation."
+        ],
+        explanation: "The Unit 6.1 tool asks for an experimental question with an independent variable and a dependent variable. The best question clearly says what changes and what will be measured.",
+        solveSteps: [
+          "Step 1: Look for the thing being changed.",
+          "Step 2: Look for the thing being measured.",
+          "Step 3: Pick the question that includes both clearly."
+        ]
+      },
+      {
+        id: "q10",
+        type: "single",
+        category: "Applying the model",
+        title: "Night window mystery",
+        prompt: "At night, your room is bright and outside is dark. When you look at the window, you mostly see your own reflection. Why?",
+        visual: `
+          <svg class="vis-svg" viewBox="0 0 720 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bright room inside and dark outside at a window">
+            <rect x="32" y="24" width="298" height="180" rx="26" fill="#fff0c7"/>
+            <rect x="392" y="24" width="298" height="180" rx="26" fill="#17334c"/>
+            <rect x="340" y="16" width="40" height="196" rx="18" fill="rgba(222,246,255,0.74)" stroke="#ffffff" stroke-width="4"/>
+            <circle cx="102" cy="66" r="22" fill="#ffbf46"/>
+            <path d="M124 86 L338 116" stroke="#ff8f3f" stroke-width="10" stroke-linecap="round"/>
+            <path d="M340 116 L194 76" stroke="#ffbf46" stroke-width="10" stroke-linecap="round"/>
+            <path d="M380 116 L484 116" stroke="#9ce2d8" stroke-width="8" stroke-linecap="round"/>
+            <text x="64" y="186" font-size="22" fill="#16334d" font-family="Trebuchet MS">bright inside</text>
+            <text x="478" y="186" font-size="22" fill="#dff4ff" font-family="Trebuchet MS">dark outside</text>
+          </svg>
+        `,
+        visualCaption: "This is the same unit idea applied to everyday glass.",
+        choices: [
+          {
+            label: "A",
+            text: "Because the bright inside creates a stronger reflected signal from your side of the glass than the dark outside scene.",
+            detail: "This is the unit transfer idea."
+          },
+          {
+            label: "B",
+            text: "Because nighttime turns glass into a metal mirror.",
+            detail: "The material does not change like that."
+          },
+          {
+            label: "C",
+            text: "Because outside objects stop reflecting light after sunset.",
+            detail: "They can still reflect light if light reaches them."
+          },
+          {
+            label: "D",
+            text: "Because your eyes can only see indoor objects at night.",
+            detail: "The issue is the light difference, not the eye changing modes."
+          }
+        ],
+        correct: 0,
+        optionFeedback: [
+          "Correct. The bright room sends back a stronger reflection from the window, so that is what your brain notices first.",
+          "Glass does not become metal at night.",
+          "Outside objects can still be seen if enough light reaches them, but here the inside reflection is stronger.",
+          "The unit explanation is about stronger and weaker light inputs."
+        ],
+        explanation: "Lesson 8 says other materials, such as glass, can act like one-way mirrors when there is a big light difference on either side. A bright room and dark outdoors create that condition.",
+        solveSteps: [
+          "Step 1: Compare the brightness inside and outside.",
+          "Step 2: Remember that ordinary glass can act like a one-way mirror under the right conditions.",
+          "Step 3: The brighter side creates the stronger reflection."
+        ]
+      }
+    ];
+
+    const challengeQuestions = [
+      {
+        id: "cq1",
+        type: "single",
+        category: "Material structure",
+        difficulty: "Challenge 1",
+        unlockAfterAnswered: 3,
+        unlockMinAverage: 0.67,
+        title: "Ray-count showdown",
+        prompt: "A model sends 10 equal light rays at glass, a one-way mirror, and a regular mirror. Which pattern fits Unit 6.1 best?",
+        visual: `
+          <svg class="vis-svg" viewBox="0 0 720 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three materials compared by reflected and transmitted rays">
+            <rect x="34" y="50" width="180" height="126" rx="24" fill="#eef8ff"/>
+            <rect x="270" y="50" width="180" height="126" rx="24" fill="#eef8ff"/>
+            <rect x="506" y="50" width="180" height="126" rx="24" fill="#eef8ff"/>
+            <rect x="104" y="84" width="40" height="58" rx="12" fill="#dff4ff"/>
+            <rect x="340" y="84" width="40" height="58" rx="12" fill="#dff4ff"/>
+            <rect x="576" y="84" width="40" height="58" rx="12" fill="#94aab9"/>
+            <path d="M60 112 L100 112" stroke="#ff8f3f" stroke-width="8"/>
+            <path d="M144 112 L190 112" stroke="#9ce2d8" stroke-width="8"/>
+            <path d="M296 112 L338 112" stroke="#ff8f3f" stroke-width="8"/>
+            <path d="M382 112 L430 112" stroke="#9ce2d8" stroke-width="8"/>
+            <path d="M532 112 L574 112" stroke="#ff8f3f" stroke-width="8"/>
+            <path d="M616 112 L664 112" stroke="#ffbf46" stroke-width="8"/>
+            <text x="92" y="196" font-size="22" fill="#16334d" font-family="Trebuchet MS">Glass</text>
+            <text x="286" y="196" font-size="22" fill="#16334d" font-family="Trebuchet MS">One-way mirror</text>
+            <text x="540" y="196" font-size="22" fill="#16334d" font-family="Trebuchet MS">Regular mirror</text>
+          </svg>
+        `,
+        visualCaption: "This challenge asks you to compare materials, not just one scene.",
+        choices: [
+          {
+            label: "A",
+            text: "Glass reflects all 10, one-way mirror transmits all 10, regular mirror transmits all 10.",
+            detail: "This ignores the chapter comparison between the materials."
+          },
+          {
+            label: "B",
+            text: "Glass transmits most with a little reflection, one-way mirror splits reflection and transmission, regular mirror reflects almost all.",
+            detail: "This lines up with the unit model."
+          },
+          {
+            label: "C",
+            text: "All three materials split light exactly half-and-half.",
+            detail: "The unit says structure changes the outcome."
+          },
+          {
+            label: "D",
+            text: "Glass and regular mirror behave the same, while the one-way mirror absorbs most of the light.",
+            detail: "The unit does not present absorption as the main explanation here."
+          }
+        ],
+        correct: 1,
+        optionFeedback: [
+          "Not quite. Regular mirrors do not transmit all the light, and plain glass does not reflect all of it.",
+          "Correct. Plain glass mostly transmits, a one-way mirror both reflects and transmits, and a regular mirror mostly reflects.",
+          "The unit says the materials do not behave the same because their structures differ.",
+          "Not quite. The key comparison is reflection versus transmission, not the idea that most of the light disappears."
+        ],
+        explanation: "Use the structure comparison from Lesson 4. Glass has no thick silver layer, so most light goes through. A one-way mirror is half-silvered, so reflection and transmission both matter. A regular mirror is fully silvered, so reflection dominates.",
+        solveSteps: [
+          "Step 1: Match each material to its structure.",
+          "Step 2: Translate structure into what light can do there.",
+          "Step 3: Pick the row where glass mostly transmits, one-way mirrors split, and mirrors mostly reflect."
+        ]
+      },
+      {
+        id: "cq2",
+        type: "multi",
+        category: "Mirror conditions",
+        difficulty: "Challenge 2",
+        unlockAfterAnswered: 5,
+        unlockMinAverage: 0.75,
+        title: "Control room strategy",
+        prompt: "An engineer wants the observer in a dark booth to see the actor on stage more clearly through one-way glass. Select every change that would strengthen that effect.",
+        visual: `
+          <svg class="vis-svg" viewBox="0 0 720 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stage and booth with one-way glass">
+            <rect x="24" y="24" width="306" height="188" rx="28" fill="#fff0c7"/>
+            <rect x="390" y="24" width="306" height="188" rx="28" fill="#18374f"/>
+            <rect x="344" y="18" width="34" height="198" rx="16" fill="rgba(222,246,255,0.72)" stroke="#ffffff" stroke-width="4"/>
+            <circle cx="98" cy="68" r="24" fill="#ffbf46"/>
+            <rect x="126" y="118" width="62" height="60" rx="16" fill="#ff8f3f"/>
+            <rect x="522" y="118" width="62" height="60" rx="16" fill="#9ce2d8"/>
+            <text x="82" y="202" font-size="22" fill="#16334d" font-family="Trebuchet MS">bright stage</text>
+            <text x="486" y="202" font-size="22" fill="#dff4ff" font-family="Trebuchet MS">dark booth</text>
+          </svg>
+        `,
+        visualCaption: "This is a strategy question: change the conditions, not the material.",
+        choices: [
+          {
+            label: "A",
+            text: "Brighten the stage where the actor is standing.",
+            detail: "That increases the stronger light signal on the stage side."
+          },
+          {
+            label: "B",
+            text: "Dim the booth lights even more.",
+            detail: "That makes the light difference larger."
+          },
+          {
+            label: "C",
+            text: "Make both spaces equally bright.",
+            detail: "That weakens the one-way effect."
+          },
+          {
+            label: "D",
+            text: "Put a bright lamp inside the booth aimed at the observer.",
+            detail: "That strengthens the wrong side."
+          }
+        ],
+        correct: [0, 1],
+        explanation: "The one-way effect gets stronger when the light difference gets larger. To help the booth observer see the stage, make the stage brighter and the booth darker.",
+        solveSteps: [
+          "Step 1: Decide which side should be the bright side.",
+          "Step 2: Increase the difference between the bright side and the dark side.",
+          "Step 3: Avoid changes that make the booth brighter or make both sides equal."
+        ]
+      },
+      {
+        id: "cq3",
+        type: "single",
+        category: "Vision and brain",
+        difficulty: "Challenge 3",
+        unlockAfterAnswered: 7,
+        unlockMinAverage: 0.8,
+        title: "Signal scoreboard",
+        prompt: "A student's eyes receive 72 light units from the student's own reflection and 28 light units from the teacher behind the mirror. At the same time, the teacher receives 64 light units from the student and 12 units from her own reflection. Which statement best fits the unit model?",
+        visual: `
+          <svg class="vis-svg" viewBox="0 0 720 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Signal bars for student and teacher">
+            <rect x="42" y="34" width="280" height="182" rx="26" fill="#fff6de"/>
+            <rect x="398" y="34" width="280" height="182" rx="26" fill="#e9f8fb"/>
+            <rect x="98" y="116" width="42" height="72" rx="12" fill="#2b8c91"/>
+            <rect x="164" y="64" width="42" height="124" rx="12" fill="#ffbf46"/>
+            <rect x="456" y="124" width="42" height="64" rx="12" fill="#ff8f3f"/>
+            <rect x="522" y="84" width="42" height="104" rx="12" fill="#9ce2d8"/>
+            <text x="92" y="58" font-size="22" fill="#16334d" font-family="Trebuchet MS">Student view</text>
+            <text x="442" y="58" font-size="22" fill="#16334d" font-family="Trebuchet MS">Teacher view</text>
+            <text x="74" y="208" font-size="18" fill="#49657a" font-family="Trebuchet MS">teacher 28 | self 72</text>
+            <text x="430" y="208" font-size="18" fill="#49657a" font-family="Trebuchet MS">self 12 | student 64</text>
+          </svg>
+        `,
+        visualCaption: "Now the strongest-signal rule is shown as numbers.",
+        choices: [
+          {
+            label: "A",
+            text: "The student mostly sees the teacher, and the teacher mostly sees herself.",
+            detail: "That ignores the strongest-signal rule."
+          },
+          {
+            label: "B",
+            text: "The student mostly sees the student's own reflection, and the teacher mostly sees the student.",
+            detail: "This follows the unit model."
+          },
+          {
+            label: "C",
+            text: "Both people should see both images equally well because both signals are present.",
+            detail: "Presence alone is not enough in this unit."
+          },
+          {
+            label: "D",
+            text: "Neither person sees anything clearly because the signals compete and cancel out.",
+            detail: "The unit does not say signals cancel that way."
+          }
+        ],
+        correct: 1,
+        optionFeedback: [
+          "This reverses what the stronger signals predict.",
+          "Correct. The student's strongest input is the self-reflection, while the teacher's strongest input is light from the student.",
+          "The unit says the brain responds to the strongest signal, not to all signals equally.",
+          "The model is not about signals canceling each other out."
+        ],
+        explanation: "The rule from Lesson 6 is the key: when multiple inputs reach the eye, the brain responds to the strongest signal. Compare the numbers on each side and choose the image that has the larger input.",
+        solveSteps: [
+          "Step 1: Compare the two inputs for the student.",
+          "Step 2: Compare the two inputs for the teacher.",
+          "Step 3: Apply the strongest-signal rule separately to each person."
+        ]
+      },
+      {
+        id: "cq4",
+        type: "single",
+        category: "Applying the model",
+        difficulty: "Challenge 4",
+        unlockAfterAnswered: 10,
+        unlockMinAverage: 0.85,
+        title: "Choose the strongest one-way effect",
+        prompt: "Which setup should create the strongest one-way-mirror effect?",
+        visual: `
+          <svg class="vis-svg" viewBox="0 0 720 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four setup cards comparing material and light difference">
+            <rect x="24" y="24" width="152" height="92" rx="24" fill="#eef8ff"/>
+            <rect x="196" y="24" width="152" height="92" rx="24" fill="#eef8ff"/>
+            <rect x="368" y="24" width="152" height="92" rx="24" fill="#eef8ff"/>
+            <rect x="540" y="24" width="152" height="92" rx="24" fill="#eef8ff"/>
+            <rect x="24" y="144" width="152" height="92" rx="24" fill="#fffaf1"/>
+            <rect x="196" y="144" width="152" height="92" rx="24" fill="#fffaf1"/>
+            <rect x="368" y="144" width="152" height="92" rx="24" fill="#fffaf1"/>
+            <rect x="540" y="144" width="152" height="92" rx="24" fill="#fffaf1"/>
+            <text x="72" y="62" font-size="20" fill="#16334d" font-family="Trebuchet MS">A</text>
+            <text x="244" y="62" font-size="20" fill="#16334d" font-family="Trebuchet MS">B</text>
+            <text x="416" y="62" font-size="20" fill="#16334d" font-family="Trebuchet MS">C</text>
+            <text x="588" y="62" font-size="20" fill="#16334d" font-family="Trebuchet MS">D</text>
+            <text x="44" y="96" font-size="16" fill="#49657a" font-family="Trebuchet MS">plain glass</text>
+            <text x="214" y="96" font-size="16" fill="#49657a" font-family="Trebuchet MS">one-way mirror</text>
+            <text x="384" y="96" font-size="16" fill="#49657a" font-family="Trebuchet MS">one-way mirror</text>
+            <text x="570" y="96" font-size="16" fill="#49657a" font-family="Trebuchet MS">regular mirror</text>
+            <text x="38" y="178" font-size="16" fill="#7a5600" font-family="Trebuchet MS">inside 90 / outside 10</text>
+            <text x="210" y="178" font-size="16" fill="#7a5600" font-family="Trebuchet MS">inside 50 / outside 50</text>
+            <text x="382" y="178" font-size="16" fill="#7a5600" font-family="Trebuchet MS">inside 90 / outside 10</text>
+            <text x="554" y="178" font-size="16" fill="#7a5600" font-family="Trebuchet MS">inside 90 / outside 10</text>
+          </svg>
+        `,
+        visualCaption: "This challenge combines the right material with the right light condition.",
+        choices: [
+          {
+            label: "A",
+            text: "Plain glass with a large light difference",
+            detail: "Glass can mimic some of the effect, but it is not the strongest match."
+          },
+          {
+            label: "B",
+            text: "One-way mirror with equal light on both sides",
+            detail: "The material is right, but the condition is weak."
+          },
+          {
+            label: "C",
+            text: "One-way mirror with a large light difference between the sides",
+            detail: "This combines the right structure with the strongest condition."
+          },
+          {
+            label: "D",
+            text: "Regular mirror with a large light difference",
+            detail: "A regular mirror does not stay see-through on one side."
+          }
+        ],
+        correct: 2,
+        optionFeedback: [
+          "Glass can show a weaker version of the effect, but the unit's strongest case uses a one-way mirror plus a strong light difference.",
+          "The material is promising, but equal light weakens the one-way effect.",
+          "Correct. This setup combines the unit's best material for the effect with the light condition that strengthens it most.",
+          "A regular mirror reflects strongly, but it does not behave like a one-way mirror."
+        ],
+        explanation: "The strongest one-way effect needs both ingredients: a half-silvered material and a large light difference. Missing either one weakens the result.",
+        solveSteps: [
+          "Step 1: Pick the material that both reflects and transmits.",
+          "Step 2: Pick the light setup with the biggest brightness difference.",
+          "Step 3: Combine those two ideas in one answer."
+        ]
+      }
+    ];
+
+    const allQuestions = [...coreQuestions, ...challengeQuestions];
+    const questionById = Object.fromEntries(allQuestions.map(question => [question.id, question]));
+
+    const categoryDescriptions = {
+      "Mirror conditions": "You are tracking when the one-way effect gets stronger or weaker.",
+      "Light pathways": "You are following how light moves from source to object to eye.",
+      "Material structure": "You are using the unit's idea that structure changes how much light reflects and transmits.",
+      "Vision and brain": "You are connecting the eye, optic nerve, and brain to the strongest signal.",
+      "Applying the model": "You are transferring the unit model to lakes, windows, and other scenes.",
+      "Investigation skills": "You are designing questions the way scientists do in Lesson 3."
+    };
+
+    const state = {
+      answers: {},
+      orderSelections: {},
+      results: {},
+      unlockedChallengeIds: []
+    };
+
+    const quizContainer = document.getElementById("quizContainer");
+    const mapList = document.getElementById("mapList");
+    const challengeHint = document.getElementById("challengeHint");
+    const challengeList = document.getElementById("challengeList");
+    const progressFill = document.getElementById("progressFill");
+    const progressText = document.getElementById("progressText");
+    const scoreText = document.getElementById("scoreText");
+    const report = document.getElementById("report");
+    const reportScore = document.getElementById("reportScore");
+    const reportBand = document.getElementById("reportBand");
+    const reportSummary = document.getElementById("reportSummary");
+    const skillBars = document.getElementById("skillBars");
+    const strengthList = document.getElementById("strengthList");
+    const reviewList = document.getElementById("reviewList");
+    const questionReview = document.getElementById("questionReview");
+
+    function getQuestion(questionId) {
+      return questionById[questionId];
+    }
+
+    function getActiveQuestions() {
+      return [...coreQuestions, ...challengeQuestions.filter(question => state.unlockedChallengeIds.includes(question.id))];
+    }
+
+    function getCoreProgress() {
+      const answeredCore = coreQuestions.filter(question => state.results[question.id]);
+      const totalScore = answeredCore.reduce((sum, question) => sum + state.results[question.id].score, 0);
+      return {
+        answered: answeredCore.length,
+        average: answeredCore.length ? totalScore / answeredCore.length : 0
+      };
+    }
+
+    function choiceLetter(index) {
+      return String.fromCharCode(65 + index);
+    }
+
+    function makeChoiceMarkup(question, index) {
+      const inputType = question.type === "multi" ? "checkbox" : "radio";
+      const saved = state.answers[question.id];
+      const isChecked = question.type === "multi"
+        ? Array.isArray(saved) && saved.includes(index)
+        : saved === index;
+      return `
+        <label class="choice">
+          <input type="${inputType}" name="${question.id}" value="${index}" ${isChecked ? "checked" : ""}>
+          <div>
+            <strong>${choiceLetter(index)}. ${question.choices[index].text}</strong>
+            <span>${question.choices[index].detail}</span>
+          </div>
+        </label>
+      `;
+    }
+
+    function renderMap() {
+      const activeQuestions = getActiveQuestions();
+      mapList.innerHTML = activeQuestions.map((question, index) => {
+        const result = state.results[question.id];
+        const mapClass = !result ? "" : result.score === 1 ? "is-done" : "is-partial";
+        const statusClass = !result ? "" : result.score === 1 ? "done" : "partial";
+        const statusText = !result ? "Open" : result.score === 1 ? "Mastered" : "Review";
+        return `
+          <div class="map-item ${mapClass}">
+            <div class="map-number">${index + 1}</div>
+            <div>${question.title}</div>
+            <div class="map-status ${statusClass}">${statusText}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderChallengePanel() {
+      const { answered, average } = getCoreProgress();
+      const averagePercent = Math.round(average * 100);
+      const nextLocked = challengeQuestions.find(question => !state.unlockedChallengeIds.includes(question.id));
+
+      challengeHint.textContent = nextLocked
+        ? `Core mastery: ${answered}/10 answered with ${averagePercent}% average. Next unlock at ${nextLocked.unlockAfterAnswered} answered and ${Math.round(nextLocked.unlockMinAverage * 100)}% average.`
+        : "All challenge rounds are unlocked. Finish them to push the report into harder territory.";
+
+      challengeList.innerHTML = challengeQuestions.map(question => {
+        const unlocked = state.unlockedChallengeIds.includes(question.id);
+        const result = state.results[question.id];
+        let stateLabel = "Locked";
+        let stateClass = "";
+        let itemClass = "";
+        let copy = `Unlock at ${question.unlockAfterAnswered} core answers with ${Math.round(question.unlockMinAverage * 100)}% average.`;
+
+        if (unlocked) {
+          itemClass = "unlocked";
+          stateLabel = "Live";
+          stateClass = "live";
+          copy = "This harder round is now active. It expects you to connect multiple unit ideas at once.";
+        }
+
+        if (result) {
+          if (result.score === 1) {
+            itemClass = "mastered";
+            stateLabel = "Mastered";
+            stateClass = "mastered";
+            copy = "You cleared this harder round cleanly.";
+          } else {
+            stateLabel = "Review";
+            stateClass = "review";
+            copy = "This challenge is open, but the reasoning still needs tightening.";
+          }
+        }
+
+        return `
+          <div class="challenge-item ${itemClass}">
+            <div class="challenge-top">
+              <div class="challenge-name">${question.difficulty}: ${question.title}</div>
+              <div class="challenge-state ${stateClass}">${stateLabel}</div>
+            </div>
+            <p class="challenge-copy">${copy}</p>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderQuestions() {
+      const activeQuestions = getActiveQuestions();
+      renderMap();
+      renderChallengePanel();
+      quizContainer.innerHTML = activeQuestions.map((question, index) => {
+        const choices = question.choices ? question.choices.map((_, choiceIndex) => makeChoiceMarkup(question, choiceIndex)).join("") : "";
+        const orderMarkup = question.type === "order" ? `
+          <div class="order-label">Tap these in order</div>
+          <div class="order-bank" id="${question.id}-bank">
+            ${question.orderPool.map((item, itemIndex) => `
+              <button class="order-chip" type="button" data-question="${question.id}" data-index="${itemIndex}">
+                ${item}
+              </button>
+            `).join("")}
+          </div>
+          <div class="order-label">Your sequence</div>
+          <div class="order-answer" id="${question.id}-answer"></div>
+        ` : "";
+        const chipClass = question.difficulty ? "topic-chip challenge-chip" : "topic-chip";
+        const chipLabel = question.difficulty ? `${question.category} · ${question.difficulty}` : question.category;
+
+        return `
+          <section class="question-card" id="${question.id}">
+            <div class="question-head">
+              <div class="question-title">
+                <div class="question-index">${index + 1}</div>
+                <div>
+                  <h3>${question.title}</h3>
+                  <div class="muted">${categoryDescriptions[question.category]}</div>
+                </div>
+              </div>
+              <div class="${chipClass}">${chipLabel}</div>
+            </div>
+            <div class="prompt">${question.prompt}</div>
+            <div class="visual-wrap">
+              ${question.visual}
+              <div class="visual-caption">${question.visualCaption}</div>
+            </div>
+            ${choices ? `<div class="choice-list">${choices}</div>` : ""}
+            ${orderMarkup}
+            <div class="button-row">
+              <button class="primary-btn" type="button" data-action="check" data-question="${question.id}">Check answer</button>
+              ${question.type === "order" ? `<button class="secondary-btn" type="button" data-action="reset-order" data-question="${question.id}">Clear sequence</button>` : ""}
+            </div>
+            <div class="feedback" id="${question.id}-feedback"></div>
+          </section>
+        `;
+      }).join("");
+    }
+
+    function describeSingleSelection(question, answerIndex) {
+      return answerIndex === undefined || answerIndex === null ? "No answer selected." : `${choiceLetter(answerIndex)}. ${question.choices[answerIndex].text}`;
+    }
+
+    function describeMultiSelection(question, selected) {
+      if (!selected.length) {
+        return "No choices selected.";
+      }
+      return selected.map(index => `${choiceLetter(index)}. ${question.choices[index].text}`).join(" | ");
+    }
+
+    function describeOrderSelection(selected) {
+      if (!selected.length) {
+        return "No sequence built yet.";
+      }
+      return selected.map((item, index) => `${index + 1}. ${item}`).join(" -> ");
+    }
+
+    function captureAnswerState(questionId) {
+      const question = getQuestion(questionId);
+      if (question.type === "multi") {
+        state.answers[questionId] = [...document.querySelectorAll(`input[name="${questionId}"]:checked`)].map(input => Number(input.value));
+        return;
+      }
+      if (question.type === "single") {
+        const checked = document.querySelector(`input[name="${questionId}"]:checked`);
+        state.answers[questionId] = checked ? Number(checked.value) : null;
+      }
+    }
+
+    function evaluateQuestion(question) {
+      if (question.type === "single") {
+        const checked = document.querySelector(`input[name="${question.id}"]:checked`);
+        if (!checked) {
+          return {
+            completed: false,
+            message: "Pick one answer before checking."
+          };
+        }
+        const answerIndex = Number(checked.value);
+        return {
+          completed: true,
+          score: answerIndex === question.correct ? 1 : 0,
+          status: answerIndex === question.correct ? "correct" : "incorrect",
+          userAnswerText: describeSingleSelection(question, answerIndex),
+          correctAnswerText: describeSingleSelection(question, question.correct),
+          targetedFeedback: question.optionFeedback[answerIndex]
+        };
+      }
+
+      if (question.type === "multi") {
+        const selected = [...document.querySelectorAll(`input[name="${question.id}"]:checked`)].map(input => Number(input.value));
+        if (!selected.length) {
+          return {
+            completed: false,
+            message: "Select at least one answer before checking."
+          };
+        }
+
+        const correctSet = new Set(question.correct);
+        const selectedSet = new Set(selected);
+        const matched = selected.filter(value => correctSet.has(value)).length;
+        const extras = selected.filter(value => !correctSet.has(value));
+        const missed = question.correct.filter(value => !selectedSet.has(value));
+        const score = Math.max(0, matched - extras.length) / question.correct.length;
+        const exact = extras.length === 0 && missed.length === 0;
+
+        return {
+          completed: true,
+          score: exact ? 1 : Number(score.toFixed(2)),
+          status: exact ? "correct" : (score > 0 ? "partial" : "incorrect"),
+          userAnswerText: describeMultiSelection(question, selected),
+          correctAnswerText: describeMultiSelection(question, question.correct),
+          targetedFeedback: buildMultiFeedback(question, extras, missed)
+        };
+      }
+
+      if (question.type === "order") {
+        const selected = state.orderSelections[question.id] || [];
+        if (selected.length !== question.correct.length) {
+          return {
+            completed: false,
+            message: `Build all ${question.correct.length} steps before checking.`
+          };
+        }
+        const matches = selected.filter((item, index) => item === question.correct[index]).length;
+        const exact = matches === question.correct.length;
+        return {
+          completed: true,
+          score: exact ? 1 : Number((matches / question.correct.length).toFixed(2)),
+          status: exact ? "correct" : (matches / question.correct.length >= 0.4 ? "partial" : "incorrect"),
+          userAnswerText: describeOrderSelection(selected),
+          correctAnswerText: describeOrderSelection(question.correct),
+          targetedFeedback: buildOrderFeedback(selected, question.correct)
+        };
+      }
+    }
+
+    function buildMultiFeedback(question, extras, missed) {
+      const parts = [];
+      if (!extras.length && !missed.length) {
+        return "You selected both unit-accurate ideas: a one-way mirror can reflect some light and transmit some light.";
+      }
+      if (missed.length) {
+        parts.push(`Missing idea: ${missed.map(index => question.choices[index].text).join(" and ")}.`);
+      }
+      if (extras.length) {
+        parts.push(`Needs correction: ${extras.map(index => question.choices[index].text).join(" and ")}.`);
+      }
+      return parts.join(" ");
+    }
+
+    function buildOrderFeedback(selected, correct) {
+      const mismatches = [];
+      selected.forEach((item, index) => {
+        if (item !== correct[index]) {
+          mismatches.push(`Position ${index + 1} should be "${correct[index]}" instead of "${item}".`);
+        }
+      });
+      if (!mismatches.length) {
+        return "Your sequence matches the unit's model of seeing.";
+      }
+      return mismatches.join(" ");
+    }
+
+    function renderFeedback(question, result) {
+      const feedbackEl = document.getElementById(`${question.id}-feedback`);
+      if (!feedbackEl) {
+        return;
+      }
+      if (!result.completed) {
+        feedbackEl.className = "feedback show incorrect";
+        feedbackEl.innerHTML = `
+          <div class="feedback-top">
+            <div class="feedback-status status-incorrect">Need one more move</div>
+          </div>
+          <div class="feedback-block">
+            <p>${result.message}</p>
+          </div>
+        `;
+        return;
+      }
+
+      const statusClass = result.status === "correct" ? "status-correct" : (result.status === "partial" ? "status-partial" : "status-incorrect");
+      const statusLabel = result.status === "correct" ? "Correct" : (result.status === "partial" ? "Partly right" : "Not yet");
+      feedbackEl.className = `feedback show ${result.status}`;
+      feedbackEl.innerHTML = `
+        <div class="feedback-top">
+          <div class="feedback-status ${statusClass}">${statusLabel}</div>
+          <div class="feedback-score">${Math.round(result.score * 100)}% for this question</div>
+        </div>
+        <div class="feedback-body">
+          <div class="feedback-block">
+            <h4>Your answer</h4>
+            <p>${result.userAnswerText}</p>
+          </div>
+          <div class="feedback-block">
+            <h4>What the unit says</h4>
+            <p>${result.correctAnswerText}</p>
+          </div>
+          <div class="feedback-block">
+            <h4>What went well / what to fix</h4>
+            <p>${result.targetedFeedback}</p>
+          </div>
+          ${result.unlockNote ? `
+            <div class="feedback-block">
+              <h4>New challenge unlocked</h4>
+              <p>${result.unlockNote}</p>
+            </div>
+          ` : ""}
+          <div class="feedback-block">
+            <h4>Reason it out visually</h4>
+            <p>${question.explanation}</p>
+            <ul>${question.solveSteps.map(step => `<li>${step}</li>`).join("")}</ul>
+          </div>
+        </div>
+      `;
+    }
+
+    function syncOrderView(questionId) {
+      const question = getQuestion(questionId);
+      const bank = document.getElementById(`${questionId}-bank`);
+      const answer = document.getElementById(`${questionId}-answer`);
+      if (!bank || !answer) {
+        return;
+      }
+      const selected = state.orderSelections[questionId] || [];
+      [...bank.querySelectorAll(".order-chip")].forEach((button, index) => {
+        const item = question.orderPool[index];
+        button.dataset.selected = String(selected.includes(item));
+      });
+      answer.innerHTML = selected.length
+        ? selected.map((item, index) => `
+            <div class="order-slot">
+              <div class="order-slot-number">${index + 1}</div>
+              <div>${item}</div>
+            </div>
+          `).join("")
+        : `<div class="muted">Tap from the bank above to build the sequence.</div>`;
+    }
+
+    function resetOrder(questionId) {
+      state.orderSelections[questionId] = [];
+      syncOrderView(questionId);
+    }
+
+    function maybeUnlockChallenges() {
+      const { answered, average } = getCoreProgress();
+      const unlockedNow = [];
+      challengeQuestions.forEach(question => {
+        if (
+          !state.unlockedChallengeIds.includes(question.id) &&
+          answered >= question.unlockAfterAnswered &&
+          average >= question.unlockMinAverage
+        ) {
+          state.unlockedChallengeIds.push(question.id);
+          unlockedNow.push(question);
+        }
+      });
+      return unlockedNow;
+    }
+
+    function updateProgress() {
+      const activeQuestions = getActiveQuestions();
+      const answered = activeQuestions.filter(question => state.results[question.id]).length;
+      const total = activeQuestions.length;
+      const totalScore = activeQuestions.reduce((sum, question) => sum + (state.results[question.id]?.score || 0), 0);
+      const percent = total ? Math.round((totalScore / total) * 100) : 0;
+      renderMap();
+      renderChallengePanel();
+      progressFill.style.width = `${total ? (answered / total) * 100 : 0}%`;
+      progressText.textContent = `${answered} of ${total} answered`;
+      scoreText.textContent = `${percent}%`;
+    }
+
+    function rerenderQuiz() {
+      renderQuestions();
+      getActiveQuestions().forEach(question => {
+        if (question.type === "order") {
+          if (!state.orderSelections[question.id]) {
+            state.orderSelections[question.id] = [];
+          }
+          syncOrderView(question.id);
+        }
+        if (state.results[question.id]) {
+          renderFeedback(question, state.results[question.id]);
+        }
+      });
+      updateProgress();
+    }
+
+    function allActiveQuestionsAnswered() {
+      return getActiveQuestions().every(question => state.results[question.id]);
+    }
+
+    function handleCheck(questionId) {
+      const question = getQuestion(questionId);
+      captureAnswerState(questionId);
+      const result = evaluateQuestion(question);
+      if (!result.completed) {
+        renderFeedback(question, result);
+        return;
+      }
+
+      state.results[questionId] = result;
+      const unlocked = maybeUnlockChallenges();
+      if (unlocked.length) {
+        result.unlockNote = unlocked.map(question => `${question.difficulty}: ${question.title}`).join(" | ");
+      }
+
+      rerenderQuiz();
+      if (allActiveQuestionsAnswered()) {
+        buildReport();
+      } else {
+        report.classList.remove("show");
+      }
+    }
+
+    function handleOrderClick(questionId, index) {
+      const question = getQuestion(questionId);
+      const selected = state.orderSelections[questionId] || [];
+      const item = question.orderPool[index];
+      const existingIndex = selected.indexOf(item);
+      if (existingIndex >= 0) {
+        selected.splice(existingIndex, 1);
+      } else {
+        selected.push(item);
+      }
+      state.orderSelections[questionId] = selected;
+      syncOrderView(questionId);
+    }
+
+    function buildReport() {
+      const activeQuestions = getActiveQuestions();
+      const totalScore = activeQuestions.reduce((sum, question) => sum + (state.results[question.id]?.score || 0), 0);
+      const overallPercent = Math.round((totalScore / activeQuestions.length) * 100);
+      const challengeUnlocked = challengeQuestions.filter(question => state.unlockedChallengeIds.includes(question.id)).length;
+      const challengeMastered = challengeQuestions.filter(question => state.results[question.id]?.score === 1).length;
+
+      report.classList.add("show");
+      reportScore.textContent = `${overallPercent}%`;
+      if (overallPercent >= 92 && challengeMastered >= 2) {
+        reportBand.textContent = "Beam architect";
+      } else if (overallPercent >= 85) {
+        reportBand.textContent = "Photon master";
+      } else if (overallPercent >= 65) {
+        reportBand.textContent = "Strong beam";
+      } else if (overallPercent >= 45) {
+        reportBand.textContent = "Still tuning";
+      } else {
+        reportBand.textContent = "Needs another pass";
+      }
+      reportSummary.textContent = buildSummary(overallPercent, challengeUnlocked, challengeMastered);
+
+      const categoryScores = {};
+      activeQuestions.forEach(question => {
+        if (!categoryScores[question.category]) {
+          categoryScores[question.category] = [];
+        }
+        categoryScores[question.category].push(state.results[question.id].score);
+      });
+
+      skillBars.innerHTML = Object.entries(categoryScores).map(([category, scores]) => {
+        const avg = Math.round((scores.reduce((sum, value) => sum + value, 0) / scores.length) * 100);
+        return `
+          <div class="skill-row">
+            <div class="skill-label">
+              <span>${category}</span>
+              <strong>${avg}%</strong>
+            </div>
+            <div class="skill-track">
+              <div class="skill-fill" style="width:${avg}%"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const sortedCategories = Object.entries(categoryScores)
+        .map(([category, scores]) => ({
+          category,
+          average: scores.reduce((sum, value) => sum + value, 0) / scores.length
+        }))
+        .sort((a, b) => b.average - a.average);
+
+      strengthList.innerHTML = sortedCategories
+        .filter(item => item.average >= 0.7)
+        .slice(0, 3)
+        .map(item => `<li>${item.category}: ${strengthMessage(item.category)}</li>`)
+        .join("") || `<li>You have building blocks in place. Keep practicing the visual model and retake the mission.</li>`;
+
+      reviewList.innerHTML = sortedCategories
+        .filter(item => item.average < 0.7)
+        .slice(0, 3)
+        .map(item => `<li>${item.category}: ${reviewMessage(item.category)}</li>`)
+        .join("") || `<li>No major weak spot stood out. Try explaining the one-way mirror mystery in your own words to lock it in.</li>`;
+
+      questionReview.innerHTML = activeQuestions.map(question => {
+        const result = state.results[question.id];
+        const prefix = result.score === 1 ? "Strong answer." : (result.score >= 0.4 ? "Partial understanding." : "Review this carefully.");
+        return `
+          <div class="review-row">
+            <strong>${question.title}</strong>
+            <p>${prefix} ${question.explanation}</p>
+          </div>
+        `;
+      }).join("");
+
+      report.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function buildSummary(percent, challengeUnlocked, challengeMastered) {
+      const challengeLine = challengeUnlocked
+        ? ` You unlocked ${challengeUnlocked} harder round${challengeUnlocked === 1 ? "" : "s"} and fully mastered ${challengeMastered}.`
+        : " You stayed in the core path, which means the adaptive ladder kept the quiz focused on the foundation ideas.";
+
+      if (percent >= 85) {
+        return `You showed a strong model of the unit. You can track light paths, explain why one-way mirrors depend on light differences, and transfer the idea to new situations like windows and lakes.${challengeLine}`;
+      }
+      if (percent >= 65) {
+        return `You understand much of the unit, especially the main mirror-window idea. The next step is tightening the details: how structure affects reflection and transmission, and how the brain responds to the strongest signal.${challengeLine}`;
+      }
+      if (percent >= 45) {
+        return `You have some correct pieces, but the model is not fully connected yet. Focus on the path light takes, the thin silver layer, and why the brightest reflected signal dominates what we see.${challengeLine}`;
+      }
+      return `This unit needs another careful walkthrough. Start with three anchors: light must come from a source, one-way mirrors both reflect and transmit, and the brain responds to the strongest light signal.${challengeLine}`;
+    }
+
+    function strengthMessage(category) {
+      const messages = {
+        "Mirror conditions": "You correctly noticed how brightness differences control the mirror effect.",
+        "Light pathways": "You followed the path from light source to object to eye accurately.",
+        "Material structure": "You used the idea of half-silvering and microscale structure well.",
+        "Vision and brain": "You connected the eye, optic nerve, and strongest signal idea clearly.",
+        "Applying the model": "You transferred the unit model to new real-world examples successfully.",
+        "Investigation skills": "You recognized what makes a question testable in a fair investigation."
+      };
+      return messages[category];
+    }
+
+    function reviewMessage(category) {
+      const messages = {
+        "Mirror conditions": "Review when the effect gets stronger: the bigger the light difference, the stronger the one-way mirror behavior.",
+        "Light pathways": "Practice tracing light in order: source -> object -> eye.",
+        "Material structure": "Review why a thin silver layer lets some light reflect and some light transmit.",
+        "Vision and brain": "Revisit the idea that the brain processes the strongest light signal.",
+        "Applying the model": "Practice using the same model on windows, lakes, and polished floors.",
+        "Investigation skills": "Look again at independent and dependent variables in experimental questions."
+      };
+      return messages[category];
+    }
+
+    function resetQuiz() {
+      state.answers = {};
+      state.orderSelections = {};
+      state.results = {};
+      state.unlockedChallengeIds = [];
+      report.classList.remove("show");
+      rerenderQuiz();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function updateSimulator() {
+      const left = Number(document.getElementById("leftLight").value);
+      const right = Number(document.getElementById("rightLight").value);
+      const leftRoom = document.getElementById("roomA");
+      const rightRoom = document.getElementById("roomB");
+      const roomAText = document.getElementById("roomAText");
+      const roomBText = document.getElementById("roomBText");
+      const diagnosis = document.getElementById("simDiagnosis");
+
+      leftRoom.style.background = `linear-gradient(180deg, rgba(255, 211, 122, ${0.45 + (left / 180)}), rgba(255, 243, 191, ${0.35 + (left / 200)}))`;
+      rightRoom.style.background = `linear-gradient(180deg, rgba(22, 58, 83, ${0.92 - (right / 240)}), rgba(15, 39, 61, ${0.94 - (right / 260)}))`;
+      rightRoom.style.color = right > 55 ? "#17344c" : "#f3fbff";
+      roomBText.style.color = right > 55 ? "rgba(23, 52, 76, 0.82)" : "rgba(243, 251, 255, 0.84)";
+
+      const diff = left - right;
+      if (Math.abs(diff) < 12) {
+        diagnosis.textContent = "The light levels are almost the same. The one-way effect should be weak because neither side has a strong advantage.";
+        roomAText.textContent = "Similar light. Reflection and see-through views are more balanced.";
+        roomBText.textContent = "Similar light. Reflection and see-through views are more balanced.";
+      } else if (diff > 0) {
+        diagnosis.textContent = "Big light difference detected: Room A acts more mirror-like, and Room B sees through more easily.";
+        roomAText.textContent = "Brighter side. Stronger reflection reaches this observer.";
+        roomBText.textContent = "Darker side. Transmitted view of the bright room is easier to notice.";
+      } else {
+        diagnosis.textContent = "Big light difference detected: Room B acts more mirror-like, and Room A sees through more easily.";
+        roomAText.textContent = "Darker side. Transmitted view of the bright room is easier to notice.";
+        roomBText.textContent = "Brighter side. Stronger reflection reaches this observer.";
+      }
+    }
+
+    document.addEventListener("change", event => {
+      const input = event.target;
+      if (!input.matches('input[type="radio"], input[type="checkbox"]')) {
+        return;
+      }
+      captureAnswerState(input.name);
+    });
+
+    document.addEventListener("click", event => {
+      const button = event.target.closest("button");
+      if (!button) {
+        return;
+      }
+
+      if (button.dataset.action === "check") {
+        handleCheck(button.dataset.question);
+      }
+
+      if (button.dataset.action === "reset-order") {
+        resetOrder(button.dataset.question);
+      }
+
+      if (button.classList.contains("order-chip")) {
+        handleOrderClick(button.dataset.question, Number(button.dataset.index));
+      }
+    });
+
+    document.getElementById("leftLight").addEventListener("input", updateSimulator);
+    document.getElementById("rightLight").addEventListener("input", updateSimulator);
+    document.getElementById("retryBtn").addEventListener("click", resetQuiz);
+    document.getElementById("printBtn").addEventListener("click", () => window.print());
+
+    rerenderQuiz();
+    updateSimulator();
+  </script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Science Coach"
+  short_description: "Start a science unit end-to-end"
+  default_prompt: "Use $science-coach to start a science unit from local materials and automatically diagnose, teach, enrich carefully, suggest safe experiments, quiz adaptively, and summarize mastery."

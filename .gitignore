@@ -1,0 +1,16 @@
+# macOS
+.DS_Store
+
+# Local browser/test artifacts
+.playwright-cli/
+
+# Raw downloaded curriculum/source bundle
+downloads/
+
+# School/LMS export content that may contain course-specific metadata
+viewer/course-data.js
+
+# Optional: ignore viewer-generated local attachments if this repo is meant
+# to publish only the AI learning app and docs.
+# Uncomment if you want to exclude the full viewer export.
+# viewer/
